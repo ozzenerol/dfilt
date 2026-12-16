@@ -30,7 +30,7 @@ pub !Dns *newDns(config.Config *cfg) {
 }
 
 pub !void Dns.start() {
-   socket := net.listenUdp(self.cfg.port) catch e {
+    socket := net.listenUdp(self.cfg.port) catch e {
         return error(DnsError.listenFail, "could not listen on port {self.cfg.port}: {e.message}")
     }
 
